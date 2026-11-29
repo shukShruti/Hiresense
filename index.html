@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HireSense – Check how well your resume matches a job</title>
+<meta name="description" content="Upload your resume, paste a job description and get a match score, the skills you are missing and plain suggestions to fix them. Free, and your file stays in your browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1558D6">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI assistants">
+<link rel="canonical" href="https://www.hiresense.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HireSense – Check how well your resume matches a job">
+<meta property="og:description" content="Match score, missing skills and clear fixes in seconds.">
+<meta property="og:url" content="https://www.hiresense.example/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231558D6'/%3E%3Cpath d='M9 17l5 5 9-12' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function(){var t=null;try{t=localStorage.getItem("hs-theme")}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "name": "HireSense",
+   "url": "https://www.hiresense.example/"
+  },
+  {
+   "@type": "WebApplication",
+   "name": "HireSense",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "url": "https://www.hiresense.example/",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Free resume checker that extracts skills, matches them to a job description and scores the fit. Files are read in the browser and never uploaded.",
+   "featureList": [
+    "Resume skill extraction",
+    "Job description matching",
+    "Compatibility score",
+    "Missing skill suggestions"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<noscript><p style="padding:16px;text-align:center">HireSense reads your resume inside your browser, so it needs JavaScript. Please turn it on.</p></noscript>
+<div class="prog" id="prog"></div>
+<a class="skip" href="#tool">Skip to the resume checker</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HireSense home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1558D6"/><path d="M9 17l5 5 9-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> HireSense</a>
+    <nav id="nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQs</a></nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <div class="intro">
+      <h1>Does your resume <span class="hl">match the job</span> you want?</h1>
+      <p>Add your resume and the job description. You will get a match score, the skills you are missing and what to write to fix them.</p>
+      <div class="cta-row"><a class="btn primary" href="#tool">Check my resume</a><a class="btn" href="how-it-works.html">See how it works</a></div>
+    </div>
+    <div class="demo" data-par="0.06" aria-hidden="true">
+      <div class="doc"><i class="nm"></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:55%"></i><i style="width:80%"></i><i style="width:65%"></i><b class="scan"></b></div>
+      <span class="fc f1">Python</span><span class="fc f2">SQL</span><span class="fc f3">Power BI</span>
+      <div class="gauge"><svg viewBox="0 0 120 120" width="132" height="132"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg><div class="gnum"><span class="n1">42%</span><span class="n2">68%</span><span class="n3">87%</span></div></div>
+      <span class="mc">+ Tableau &nbsp;+6 pts</span>
+    </div>
+  </div>
+  <div class="marq" aria-label="Skills HireSense recognises"><div class="track" data-marquee><span>Python</span><span>SQL</span><span>React</span><span>Power BI</span><span>Excel</span><span>Tableau</span><span>TypeScript</span><span>AWS</span><span>Docker</span><span>Machine learning</span><span>Agile</span><span>Node.js</span><span>Pandas</span><span>Git</span><span>KPI tracking</span><span>Stakeholder management</span><span>Data visualization</span><span>Jira</span><span>PostgreSQL</span><span>Kubernetes</span></div></div>
+
+  <div class="tool" id="tool">
+    <div>
+      <section class="box" aria-labelledby="h-resume">
+        <h2 id="h-resume"><span class="step">1</span>Your resume</h2>
+        <p class="sub">Your file is read in your browser. It is never uploaded.</p>
+        <div class="tabs" role="tablist" aria-label="How to add your resume">
+          <button class="tab" role="tab" id="t-up" aria-selected="true" aria-controls="p-up" type="button">Upload file</button>
+          <button class="tab" role="tab" id="t-paste" aria-selected="false" aria-controls="p-paste" tabindex="-1" type="button">Paste text</button>
+        </div>
+        <div id="p-up" role="tabpanel" aria-labelledby="t-up">
+          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a resume file or drop it here">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+            <strong>Choose a file or drop it here</strong>
+            <small>PDF, DOCX, DOC, ODT, RTF or TXT, up to 50 MB</small>
+          </div>
+          <input type="file" id="file" accept=".pdf,.docx,.doc,.odt,.rtf,.txt,.md,.html,.htm" hidden aria-label="Resume file">
+        </div>
+        <div id="p-paste" role="tabpanel" aria-labelledby="t-paste" hidden>
+          <label for="paste" class="lbl">Paste the full text of your resume</label>
+          <textarea id="paste" spellcheck="false" maxlength="300000" placeholder="Name, contact details, experience, education, skills…"></textarea>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <div class="loader" id="loader" hidden aria-hidden="true"><i></i></div>
+      </section>
+
+      <section class="box" aria-labelledby="h-job">
+        <h2 id="h-job"><span class="step">2</span>The job</h2>
+        <p class="sub">Pick a role to start, or paste any job description.</p>
+        <label for="role" class="lbl">Role template</label>
+        <select id="role"></select>
+        <label for="jd" class="lbl">Job description</label>
+        <textarea id="jd" spellcheck="false" maxlength="20000"></textarea>
+        <p class="hint" id="jdinfo"></p>
+      </section>
+
+      <section class="box" id="histbox" aria-labelledby="h-hist" hidden>
+        <h2 id="h-hist">Recent checks</h2>
+        <p class="sub">Only scores are saved on this device. Your resume text is never stored.</p>
+        <ul class="hist" id="hist"></ul>
+        <button class="link" id="clrhist" type="button">Clear history</button>
+      </section>
+    </div>
+
+    <section class="box results" id="results" aria-labelledby="h-res" aria-live="polite">
+      <h2 id="h-res"><span class="step">3</span>Your result</h2>
+      <div class="empty" id="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        <p>Add your resume to see your score here.</p>
+      </div>
+      <div id="out" hidden>
+        <div class="top">
+          <div class="ring" id="ringbox"><svg viewBox="0 0 120 120" width="118" height="118" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="fg" cx="60" cy="60" r="52"/></svg><b id="score">0%</b></div>
+          <div><p class="verdict" id="verdict"></p><p class="file" id="who"></p></div>
+        </div>
+        <div class="bars">
+          <div class="bar"><label><span>Skills match</span><span id="v-skill"></span></label><i><b id="b-skill"></b></i></div>
+          <div class="bar"><label><span>Resume structure</span><span id="v-struct"></span></label><i><b id="b-struct"></b></i></div>
+        </div>
+        <h3>Skills to add</h3><ul class="miss" id="missing"></ul>
+        <h3>Skills you already show</h3><div class="chips" id="matched"></div>
+        <h3>Other skills found in your resume</h3><div class="chips" id="extra"></div>
+        <h3>Resume checks</h3><ul class="checks" id="checks"></ul>
+        <div class="actions">
+          <button class="btn primary" id="save" type="button">Save result</button>
+          <button class="btn" id="copy" type="button">Copy report</button>
+          <button class="btn" id="dl" type="button">Download report</button>
+          <button class="btn" id="print" type="button">Print</button>
+          <button class="btn" id="reset" type="button">Start over</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec rv" id="stats">
+    <div class="stats">
+      <div><b class="cnt" data-to="90" data-suf="+">90+</b><span>skills recognised</span></div>
+      <div><b class="cnt" data-to="6">6</b><span>file types supported</span></div>
+      <div><b class="cnt" data-to="0">0</b><span>files uploaded to a server</span></div>
+      <div><b class="cnt" data-to="100" data-suf="%">100%</b><span>checked in your browser</span></div>
+    </div>
+  </section>
+
+  <section class="sec rv" id="why">
+    <h2>Built to take the guesswork out</h2>
+    <div class="feat">
+      <div class="fcard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>See the gap</h3><p>Your score shows which skills a posting asks for and your resume does not mention.</p></div>
+      <div class="fcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><h3>Fix it with examples</h3><p>Each missing skill shows the points it adds and a sample bullet for you to rewrite honestly.</p></div>
+      <div class="fcard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Keep it private</h3><p>Your resume is read in your browser. Nothing is uploaded, and there are no cookies.</p></div>
+    </div>
+  </section>
+
+  <section class="sec rv" id="steps">
+    <h2>Three steps, under a minute</h2>
+    <ol class="how">
+      <li><b>Add your resume</b><span>Upload a file or paste the text.</span></li>
+      <li><b>Choose the job</b><span>Pick a role template or paste the posting.</span></li>
+      <li><b>Fix what is missing</b><span>Add the skills you really have and check again.</span></li>
+    </ol>
+    <p style="margin-top:18px"><a class="btn" href="how-it-works.html">Read the full walkthrough</a></p>
+  </section>
+
+  <section class="sec rv">
+    <div class="band">
+      <h2>Ready to see your score?</h2>
+      <p>No account. No upload. Just a clear answer.</p>
+      <a class="btn pulse" href="#tool">Check my resume</a>
+      <a class="btn ghost" href="faq.html">Read the FAQs</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span><strong>HireSense</strong> – a free resume checker</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQs</a><button class="link" id="legal" type="button">Privacy and terms</button></nav><span>© 2026 HireSense</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="legaldlg" aria-labelledby="lg-h">
+  <h2 id="lg-h">Privacy and terms</h2>
+  <h3>Your resume stays with you</h3>
+  <p>Files are read inside your browser. HireSense does not upload, store or share your resume or the job description you paste.</p>
+  <h3>What is saved on your device</h3>
+  <ul><li>Your theme choice</li><li>The last job description you used</li><li>Scores you choose to save, without any resume text</li></ul>
+  <p>You can clear this any time with Clear history or by clearing your browser data. There are no cookies and no analytics.</p>
+  <h3>Third-party services</h3>
+  <p>Google Fonts loads the typeface. If a file needs a backup reader, a script may load from cdnjs.com. These providers can see your IP address when that happens.</p>
+  <h3>Terms</h3>
+  <p>The score is guidance based on keyword matching. It does not guarantee interviews or job offers. The service is provided as is, without warranties.</p>
+  <button class="btn primary" id="legalx" type="button">Close</button>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var SK=[["React","react(?:\\.?js)?"],["Next.js","next\\.?js"],["Vue","vue(?:\\.?js)?"],["Angular","angular"],["TypeScript","typescript"],["JavaScript","javascript|ecmascript"],["HTML","html5?"],["CSS","css3?|sass|scss"],["Tailwind","tailwind(?:css)?"],["Redux","redux"],["Node.js","node(?:\\.?js)?"],["Express","express(?:\\.?js)?"],["Python","python"],["Django","django"],["Flask","flask"],["Java","java"],["Spring","spring(?: boot)?"],["C++","c\\+\\+"],["C#","c#"],[".NET","\\.net|dotnet"],["Go","golang"],["Rust","rust"],["PHP","php"],["Ruby","ruby(?: on rails)?"],["SQL","sql"],["PostgreSQL","postgres(?:ql)?"],["MySQL","mysql"],["MongoDB","mongo(?:db)?"],["Redis","redis"],["GraphQL","graphql"],["REST APIs","rest(?:ful)? apis?|restful|rest api"],["Docker","docker"],["Kubernetes","kubernetes|k8s"],["AWS","aws|amazon web services"],["Azure","azure"],["Google Cloud","gcp|google cloud"],["CI/CD","ci\\/cd|ci-cd|continuous integration|jenkins|github actions"],["Terraform","terraform"],["Git","git(?:hub|lab)?"],["Linux","linux"],["Jest","jest"],["Testing","unit tests?|unit testing|test automation|cypress|selenium|pytest|testing"],["Agile","agile|scrum|kanban"],["Microservices","microservices?"],["Firebase","firebase"],["Android","android"],["iOS","ios"],["Figma","figma"],["Machine learning","machine learning|ml"],["Deep learning","deep learning|cnn|neural networks?"],["TensorFlow","tensorflow"],["PyTorch","pytorch"],["Pandas","pandas"],["NumPy","numpy"],["Scikit-learn","scikit-learn|sklearn"],["Matplotlib","matplotlib"],["Seaborn","seaborn"],["Streamlit","streamlit"],["OpenCV","opencv"],["NLP","nlp|natural language processing"],["Artificial intelligence","artificial intelligence|ai\\/ml|ai"],["Statistics","statistics|statistical analysis|hypothesis testing"],["EDA","eda|exploratory data analysis"],["Data analysis","data analysis|data analytics|data-driven|data driven"],["Data visualization","data visuali[sz]ation|dashboards?"],["Data cleaning","data cleaning|data preprocessing|data quality"],["Feature engineering","feature engineering"],["Power BI","power bi"],["DAX","dax"],["Excel","excel|vlookup|pivot tables?"],["Tableau","tableau"],["Looker","looker"],["ETL","etl|data pipelines?"],["Data warehousing","data warehous(?:e|ing)|snowflake|bigquery|redshift"],["Spark","spark|pyspark|hadoop"],["Airflow","airflow"],["A/B testing","a\\/b testing|ab testing"],["R","r programming|rstudio"],["SAP","sap(?: erp)?"],["Microsoft Fabric","microsoft fabric"],["Jupyter","jupyter"],["Business analysis","business analysis|business analyst|requirements gathering|business requirements"],["Stakeholder management","stakeholders?"],["KPI tracking","kpis?"],["Jira","jira|confluence"],["Salesforce","salesforce"],["SEO","seo"],["Project management","project management|pmp"],["Leadership","leadership|team lead|led a team|managed a team"],["Communication","communication"]]
+.map(function(x){return {n:x[0],re:new RegExp("(^|[^a-z0-9])(?:"+x[1]+")(?![a-z0-9])","i")}});
+var ROLES={
+"Business Analyst":"We are hiring a Business Analyst. You will analyze data with SQL and Python, build dashboards in Power BI or Tableau, use Excel for reporting, define and track KPIs with stakeholders, and gather business requirements. Experience with machine learning, Agile and Jira is a plus.",
+"Data Scientist":"We need a Data Scientist with strong Python, Pandas and NumPy skills. You will build machine learning models with Scikit-learn and TensorFlow, run statistical analysis and exploratory data analysis, write SQL queries and share results through data visualization. Experience with PyTorch, Spark and AWS is preferred.",
+"Frontend Developer":"We are hiring a Frontend Developer. You will build products with React and TypeScript, write tests with Jest, work with REST APIs and GraphQL, use Git and collaborate in Agile teams. Experience with Next.js, Docker and AWS is a plus.",
+"Backend Developer":"We are looking for a Backend Developer with Node.js or Python, SQL and PostgreSQL experience. You will design REST APIs, work with Docker and Kubernetes, set up CI/CD pipelines, use Git and deploy on AWS. Redis and microservices knowledge is a plus."};
+var SAMPLE="Priya Sharma\npriya.sharma@email.com | +91 98765 43210\n\nSummary\nFrontend developer with 4 years of experience building web apps.\n\nExperience\nFrontend Developer, BrightCart (2022-2026)\n- Built a React and TypeScript storefront used by 120,000 customers, improving page speed by 35%.\n- Wrote unit testing suites with Jest and set up GitHub Actions pipelines.\n- Integrated REST APIs and worked in Agile sprints with 6 engineers.\n- Migrated routing to Next.js, cutting load time by 28%.\n\nEducation\nB.Tech Computer Science, 2022\n\nSkills\nJavaScript, TypeScript, React, Next.js, HTML, CSS, Git, Jest, Agile, Figma, Node.js. Collaborated with designers and product managers to ship features every two weeks and mentored two junior developers across the frontend team during our redesign project.";
+var resume="",name="",last=null,CDN="https://cdnjs.cloudflare.com/ajax/libs/";
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+
+function extract(t){return SK.filter(function(k){return k.re.test(t)}).map(function(k){return k.n})}
+function jobSkills(t){
+  var w={};
+  t.split(/[.!?\n]+/).forEach(function(sen){
+    var weight=/\b(plus|nice to have|preferred|bonus|desirable|optional)\b/i.test(sen)?0.5:1;
+    extract(sen).forEach(function(k){w[k]=Math.max(w[k]||0,weight)});
+  });
+  return w;
+}
+function structure(t){
+  var words=t.split(/\s+/).filter(Boolean).length;
+  return [
+    ["Email address found",/[\w.+-]+@[\w-]+\.[\w.]+/.test(t),"Add an email address at the top."],
+    ["Phone number found",/\+?\d[\d\s().-]{8,}\d/.test(t),"Add a phone number at the top."],
+    ["Experience section found",/\b(experience|employment|work history|internship)\b/i.test(t),"Add a clear Experience section."],
+    ["Education section found",/\b(education|university|college|b\.?tech|b\.?sc|m\.?sc|degree)\b/i.test(t),"Add an Education section."],
+    ["Results with numbers found",/\d+\s?%|\$\s?\d|\b\d{2,}[,\d]*\+?\s(users|customers|clients|engineers|projects|records)/i.test(t),"Add numbers to your bullets, for example \"cut load time by 28%\"."],
+    ["Length is "+words+" words, which looks right",words>=150&&words<=1200,"Aim for 150 to 1,200 words. You have "+words+"."]
+  ];
+}
+function chip(txt,cls){var s=document.createElement("span");s.className="chip"+(cls?" "+cls:"");s.textContent=txt;return s}
+function fill(id,items){var e=$(id);e.innerHTML="";items.forEach(function(x){e.appendChild(x)})}
+function setStatus(msg,cls,withSample){
+  var e=$("status");e.className="status "+(cls||"");e.textContent=msg;
+  if(withSample){var b=document.createElement("button");b.type="button";b.className="link";b.id="sample";b.textContent="Try a sample resume";e.appendChild(b)}
+}
+var fresh=false,reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countTo(el,to){
+  var from=parseInt(el.textContent,10)||0;
+  if(reduced||from===to||typeof requestAnimationFrame!=="function"){el.textContent=to+"%";return}
+  var st=performance.now();
+  (function step(n){var p=Math.min(1,(n-st)/700),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+"%";if(p<1)requestAnimationFrame(step)})(st);
+}
+function stagger(id){Array.prototype.forEach.call($(id).children,function(c,i){c.style.setProperty("--d",Math.min(i*35,700)+"ms")})}
+function analyze(){
+  var jw=jobSkills($("jd").value),keys=Object.keys(jw);
+  $("jdinfo").textContent=keys.length?keys.length+" skills found in this job description.":"No known skills found yet. Paste a full job description.";
+  if(!resume.trim()){$("empty").hidden=false;$("out").hidden=true;last=null;return}
+  var mine=extract(resume),st=structure(resume);
+  var stPct=Math.round(st.filter(function(x){return x[1]}).length/st.length*100);
+  var tot=0,got=0,miss=[],hit=[];
+  keys.forEach(function(k){tot+=jw[k];if(mine.indexOf(k)>-1){got+=jw[k];hit.push(k)}else miss.push(k)});
+  var skillPct=tot?Math.round(got/tot*100):0;
+  var pct=tot?Math.round(skillPct*0.8+stPct*0.2):stPct;
+  last={pct:pct,skillPct:skillPct,stPct:stPct,miss:miss,hit:hit,st:st,name:name,hasJob:!!tot};
+  var wasHidden=$("out").hidden;
+  $("empty").hidden=true;$("out").hidden=false;
+  $("out").classList[(fresh||wasHidden)?"add":"remove"]("anim");fresh=false;
+  $("ringbox").classList.remove("win");if(pct>=75&&tot)$("ringbox").classList.add("win");
+  countTo($("score"),pct);
+  var fg=$("fg");fg.style.strokeDashoffset=327-327*pct/100;fg.style.stroke=pct>=75?"var(--ok)":pct>=50?"var(--warn)":"var(--gap)";
+  $("verdict").textContent=!tot?"Add a job description":pct>=75?"Strong match":pct>=50?"Good match, with gaps":"Needs work";
+  $("who").textContent=name;
+  $("v-skill").textContent=tot?skillPct+"%":"–";$("b-skill").style.width=skillPct+"%";
+  $("v-struct").textContent=stPct+"%";$("b-struct").style.width=stPct+"%";
+  var ml=$("missing");ml.innerHTML="";
+  if(!miss.length){var li=document.createElement("li");li.className="okk";li.textContent=tot?"Nothing missing. Your resume shows every skill in this job.":"Paste a job description to see which skills you are missing.";ml.appendChild(li)}
+  miss.sort(function(x,y){return jw[y]-jw[x]});
+  miss.forEach(function(k){
+    var li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span"),pt=document.createElement("em");
+    b.textContent=k+(jw[k]<1?" (nice to have)":"");
+    pt.className="pts";pt.textContent="+"+Math.max(1,Math.round(jw[k]/tot*80))+" pts";b.appendChild(pt);
+    s.textContent="If you have used it, add a bullet like: Used "+k+" to [do what], which [result with a number].";
+    li.appendChild(b);li.appendChild(s);ml.appendChild(li);
+  });
+  fill("matched",hit.length?hit.map(function(k){return chip(k)}):[chip("None yet","n")]);
+  var ex=mine.filter(function(k){return keys.indexOf(k)<0});
+  fill("extra",ex.length?ex.map(function(k){return chip(k,"n")}):[chip("None","n")]);
+  var cl=$("checks");cl.innerHTML="";
+  st.forEach(function(x){var li=document.createElement("li");li.textContent=x[1]?x[0]:x[2];if(!x[1])li.className="no";cl.appendChild(li)});
+  stagger("missing");stagger("matched");stagger("extra");stagger("checks");
+}
+
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=function(){rej(new Error("Could not load the file reader. Check your internet connection, or use Paste text."))};document.head.appendChild(s)})}
+/* ---------- dependency-free readers: ZIP (DOCX/ODT) and PDF ---------- */
+function FriendlyError(m){var e=new Error(m);e.friendly=true;return e}
+async function inflate(u8,fmt){
+  if(typeof DecompressionStream==="undefined")throw new Error("no-inflate");
+  return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer());
+}
+function bin(u8){var o=[],i;for(i=0;i<u8.length;i+=8192)o.push(String.fromCharCode.apply(null,u8.subarray(i,i+8192)));return o.join("")}
+function toBytes(s){var u=new Uint8Array(s.length),i;for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u}
+async function zipRead(buf,wanted){
+  var u=new Uint8Array(buf),dv=new DataView(buf),i,e=-1;
+  for(i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error("not-zip");
+  var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),td=new TextDecoder();
+  for(i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    var meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),nm=td.decode(u.subarray(p+46,p+46+nl));
+    if(nm===wanted){
+      var st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=u.subarray(st,st+cs);
+      return td.decode(meth===0?d:await inflate(d,"deflate-raw"));
+    }
+    p+=46+nl+xl+cl;
+  }
+  return null;
+}
+function hex16(d){var o="",i;if(d.length<=2)return String.fromCharCode(parseInt(d,16));for(i=0;i+3<d.length;i+=4)o+=String.fromCharCode(parseInt(d.substr(i,4),16));return o}
+function parseCMap(t){
+  var m=new Map();
+  t.replace(/beginbfchar([\s\S]*?)endbfchar/g,function(_,b){b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g,function(_,a,d){m.set(parseInt(a,16),hex16(d))})});
+  t.replace(/beginbfrange([\s\S]*?)endbfrange/g,function(_,b){
+    b.replace(/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(<[0-9a-fA-F]+>|\[[^\]]*\])/g,function(_,lo,hi,r){
+      lo=parseInt(lo,16);hi=parseInt(hi,16);var c;
+      if(r.charAt(0)==="<"){var s=hex16(r.slice(1,-1));for(c=lo;c<=hi&&c-lo<65536;c++)m.set(c,s.slice(0,-1)+String.fromCharCode(s.charCodeAt(s.length-1)+c-lo))}
+      else{var L=r.match(/<([0-9a-fA-F]+)>/g)||[];for(c=0;c<L.length;c++)m.set(lo+c,hex16(L[c].slice(1,-1)))}
+    });
+  });
+  return m;
+}
+function balanced(t,i){var d=0,j;for(j=i;j<t.length-1;j++){var p=t.substr(j,2);if(p==="<<"){d++;j++}else if(p===">>"){d--;j++;if(d===0)return t.slice(i,j+1)}}return t.slice(i)}
+async function pdfRead(buf){
+  var u=new Uint8Array(buf),s=bin(u);
+  if(s.indexOf("%PDF")<0)throw new Error("not-pdf");
+  if(/\/Encrypt\s*(\d+\s+\d+\s+R|<<)/.test(s))throw FriendlyError("This PDF is password protected. Remove the password, or use Paste text.");
+  var objs={},re=/(\d+)\s+(\d+)\s+obj\b/g,m,sre=/stream\r?\n/g;
+  while((m=re.exec(s))){
+    var p=re.lastIndex,ei=s.indexOf("endobj",p);if(ei<0)ei=s.length;
+    sre.lastIndex=p;var sm=sre.exec(s),o={dict:"",data:null};
+    if(sm&&sm.index<ei){
+      var se=s.indexOf("endstream",sre.lastIndex);if(se<0)se=ei;
+      o.dict=s.slice(p,sm.index);var ds=sre.lastIndex,de=se;
+      if(s.charAt(de-1)==="\n")de--;if(s.charAt(de-1)==="\r")de--;
+      o.data=[ds,de];re.lastIndex=se;
+    }else o.dict=s.slice(p,ei);
+    objs[m[1]]=o;
+  }
+  async function stream(n){
+    var o=objs[n];if(!o||!o.data)return "";
+    var raw=u.subarray(o.data[0],o.data[1]);
+    if(/\/FlateDecode|\/Fl\b/.test(o.dict)){
+      try{return bin(await inflate(raw,"deflate"))}catch(e){
+        try{return bin(await inflate(raw.subarray(2),"deflate-raw"))}catch(x){return ""}
+      }
+    }
+    if(/\/Filter/.test(o.dict))return "";
+    return bin(raw);
+  }
+  var k;
+  for(k in objs){
+    if(/\/Type\s*\/ObjStm/.test(objs[k].dict)){
+      var txt=await stream(k),N=+(objs[k].dict.match(/\/N\s+(\d+)/)||[0,0])[1],F=+(objs[k].dict.match(/\/First\s+(\d+)/)||[0,0])[1];
+      var h=txt.slice(0,F).trim().split(/\s+/).map(Number),body=txt.slice(F),q;
+      for(q=0;q<N;q++){var a=h[q*2+1],b=q+1<N?h[q*2+3]:body.length;if(!objs[h[q*2]])objs[h[q*2]]={dict:body.slice(a,b),data:null}}
+    }
+  }
+  function val(t,key){
+    var r=new RegExp("/"+key+"(?![A-Za-z0-9])\\s*").exec(t);if(!r)return "";
+    var rest=t.slice(r.index+r[0].length),mm;
+    if(rest.substr(0,2)==="<<")return balanced(rest,0);
+    if((mm=/^(\d+)\s+\d+\s+R/.exec(rest)))return objs[mm[1]]?objs[mm[1]].dict:"";
+    return rest.slice(0,200);
+  }
+  var fonts={};
+  function inner(t,key){
+    var r=new RegExp("/"+key+"(?![A-Za-z0-9])\\s*").exec(t);if(!r)return "";
+    var rest=t.slice(r.index+r[0].length),mm;
+    if((mm=/^(\d+)\s+\d+\s+R/.exec(rest)))rest=objs[mm[1]]?objs[mm[1]].dict.trim():"";
+    if(rest.charAt(0)!=="[")return "";
+    var d=0,j;for(j=0;j<rest.length;j++){if(rest.charAt(j)==="[")d++;else if(rest.charAt(j)==="]"){d--;if(d===0)return rest.slice(1,j)}}
+    return rest.slice(1);
+  }
+  async function fontInfo(n){
+    if(fonts[n])return fonts[n];
+    var d=objs[n]?objs[n].dict:"",tu=/\/ToUnicode\s+(\d+)\s+\d+\s+R/.exec(d),f={two:/\/Subtype\s*\/Type0/.test(d),map:null,W:new Map(),DW:1000,arr:null,first:0};
+    if(tu)f.map=parseCMap(await stream(tu[1]));
+    if(f.two){
+      var df=/\/DescendantFonts\s*\[?\s*(\d+)\s+\d+\s+R/.exec(d),dd=df&&objs[df[1]]?objs[df[1]].dict:"";
+      var dw=/\/DW\s+(\d+)/.exec(dd);if(dw)f.DW=+dw[1];
+      var w=inner(dd,"W"),tk=w.match(/\[|\]|-?[\d.]+/g)||[],i=0;
+      while(i<tk.length){
+        var c=+tk[i++];if(i>=tk.length)break;
+        if(tk[i]==="["){i++;while(i<tk.length&&tk[i]!=="]")f.W.set(c++,+tk[i++]);i++}
+        else{var c2=+tk[i++],ww=+tk[i++],q;for(q=c;q<=c2&&q-c<65536;q++)f.W.set(q,ww)}
+      }
+    }else{
+      var fc=/\/FirstChar\s+(\d+)/.exec(d);f.first=fc?+fc[1]:0;
+      var wa=inner(d,"Widths");if(wa)f.arr=wa.trim().split(/\s+/).map(Number);
+    }
+    return(fonts[n]=f);
+  }
+  function wOf(f,c){
+    if(!f)return 500;
+    if(f.two)return f.W.has(c)?f.W.get(c):f.DW;
+    if(f.arr){var x=f.arr[c-f.first];return x>0?x:500}
+    return 500;
+  }
+  function dec(str,f){
+    var o="",i,c;
+    if(f&&f.two){for(i=0;i+1<str.length;i+=2){c=(str.charCodeAt(i)<<8)|str.charCodeAt(i+1);o+=(f.map&&f.map.get(c))||""}return o}
+    for(i=0;i<str.length;i++){c=str.charCodeAt(i);o+=(f&&f.map&&f.map.get(c))||String.fromCharCode(c)}
+    return o;
+  }
+  function tokens(c){
+    var out=[],i=0,n=c.length,ch,m,num=/^[+-]?(\d+\.?\d*|\.\d+)/,stack=[];
+    while(i<n){
+      ch=c.charAt(i);
+      if(ch==="%"){while(i<n&&c.charAt(i)!=="\n"&&c.charAt(i)!=="\r")i++;continue}
+      if(/\s/.test(ch)){i++;continue}
+      if(ch==="("){
+        var d=1,str="";i++;
+        while(i<n&&d>0){
+          ch=c.charAt(i);
+          if(ch==="\\"){i++;var e=c.charAt(i);
+            if(e==="n")str+="\n";else if(e==="r")str+="\r";else if(e==="t")str+="\t";else if(e==="b")str+="\b";else if(e==="f")str+="\f";
+            else if(/[0-7]/.test(e)){var oc=e;while(oc.length<3&&/[0-7]/.test(c.charAt(i+1))){oc+=c.charAt(i+1);i++}str+=String.fromCharCode(parseInt(oc,8)&255)}
+            else if(e==="\r"||e==="\n"){if(e==="\r"&&c.charAt(i+1)==="\n")i++}
+            else str+=e;
+          }else if(ch==="("){d++;str+=ch}else if(ch===")"){d--;if(d>0)str+=ch}else str+=ch;
+          i++;
+        }
+        out.push({t:"s",v:str});continue;
+      }
+      if(ch==="<"){
+        if(c.charAt(i+1)==="<"){out.push({t:"o",v:"<<"});i+=2;continue}
+        var j=c.indexOf(">",i),hx=c.slice(i+1,j<0?n:j).replace(/\s/g,"");if(hx.length%2)hx+="0";
+        var hs="",z;for(z=0;z<hx.length;z+=2)hs+=String.fromCharCode(parseInt(hx.substr(z,2),16));
+        out.push({t:"s",v:hs});i=j<0?n:j+1;continue;
+      }
+      if(ch===">"){i+=c.charAt(i+1)===">"?2:1;out.push({t:"o",v:">>"});continue}
+      if(ch==="["){out.push({t:"o",v:"["});i++;continue}
+      if(ch==="]"){out.push({t:"o",v:"]"});i++;continue}
+      if(ch==="/"){var k2=i+1;while(k2<n&&!/[\s\/<>\[\]()%]/.test(c.charAt(k2)))k2++;out.push({t:"n",v:c.slice(i+1,k2)});i=k2;continue}
+      if((m=num.exec(c.substr(i,32)))){out.push({t:"d",v:parseFloat(m[0])});i+=m[0].length;continue}
+      var k3=i;while(k3<n&&!/[\s\/<>\[\]()%]/.test(c.charAt(k3)))k3++;
+      if(k3===i)k3=i+1;
+      out.push({t:"o",v:c.slice(i,k3)});i=k3;
+    }
+    return out;
+  }
+  async function pageText(content,fm){
+    var tk=tokens(content),st=[],arr=null,font=null,out="",i,t;
+    var Tm=[1,0,0,1,0,0],Tlm=[1,0,0,1,0,0],fs=10,Tc=0,Tw=0,Th=1,lead=0,prevEnd=null,prevF=null,forceNL=false;
+    function adv(str){
+      var step=font&&font.two?2:1,k,c,w;
+      for(k=0;k+step-1<str.length;k+=step){
+        c=step===2?(str.charCodeAt(k)<<8)|str.charCodeAt(k+1):str.charCodeAt(k);
+        w=(wOf(font,c)/1000*fs+Tc+(step===1&&c===32?Tw:0))*Th;
+        Tm[4]+=w*Tm[0];
+      }
+    }
+    function eff(){return Math.abs(fs*(Tm[0]||Tm[1]||1))||10}
+    function lead_in(){
+      if(prevF===null)return;
+      var e=eff();
+      if(forceNL||Math.abs(Tm[5]-prevF)>e*0.45||Tm[4]-prevEnd<-e*1.5)out+="\n";
+      else if(Tm[4]-prevEnd>e*0.14)out+=" ";
+      forceNL=false;
+    }
+    function show(str){lead_in();out+=dec(str,font);adv(str);prevEnd=Tm[4];prevF=Tm[5]}
+    function move(x,y){Tlm=[Tlm[0],Tlm[1],Tlm[2],Tlm[3],Tlm[4]+x*Tlm[0]+y*Tlm[2],Tlm[5]+x*Tlm[1]+y*Tlm[3]];Tm=Tlm.slice()}
+    for(i=0;i<tk.length;i++){
+      t=tk[i];
+      if(t.t==="o"){
+        var op=t.v,L=st.length;
+        if(op==="["){arr=[];continue}
+        if(op==="]"){st.push({t:"a",v:arr||[]});arr=null;continue}
+        var num=function(n){return L>=n&&st[L-n].t==="d"?st[L-n].v:0};
+        if(op==="BT"){Tm=[1,0,0,1,0,0];Tlm=Tm.slice()}
+        else if(op==="Tf"&&L>=2){fs=num(1);var r=fm[st[L-2].v];font=r?await fontInfo(r):null}
+        else if(op==="Tc")Tc=num(1);
+        else if(op==="Tw")Tw=num(1);
+        else if(op==="Tz")Th=num(1)/100;
+        else if(op==="TL")lead=num(1);
+        else if(op==="Tm"&&L>=6){Tm=[num(6),num(5),num(4),num(3),num(2),num(1)];Tlm=Tm.slice()}
+        else if(op==="Td"&&L>=2)move(num(2),num(1));
+        else if(op==="TD"&&L>=2){lead=-num(1);move(num(2),num(1))}
+        else if(op==="T*")move(0,-lead);
+        else if(op==="Tj"&&L>=1&&st[L-1].t==="s")show(st[L-1].v);
+        else if(op==="TJ"&&L>=1&&st[L-1].t==="a"){
+          var first=true;
+          st[L-1].v.forEach(function(x){
+            if(x.t==="s"){if(first){show(x.v);first=false}else{out+=dec(x.v,font);adv(x.v);prevEnd=Tm[4]}}
+            else if(x.t==="d"){var dx=-x.v/1000*fs*Th*Tm[0];Tm[4]+=dx;if(x.v<-250&&!first)out+=" "}
+          });
+        }
+        else if((op==="'"||op==='"')&&L>=1&&st[L-1].t==="s"){move(0,-lead);show(st[L-1].v)}
+        if(op!=="["&&op!=="]"&&op!=="<<"&&op!==">>")st=[];
+        continue;
+      }
+      if(arr)arr.push(t);else st.push(t);
+    }
+    return out+"\n";
+  }
+  var pages=[];
+  function walk(n,depth){
+    var d=objs[n]?objs[n].dict:"";if(!d||depth>20)return;
+    if(/\/Type\s*\/Pages/.test(d)){var km=/\/Kids\s*\[([^\]]*)\]/.exec(d);if(km)km[1].replace(/(\d+)\s+\d+\s+R/g,function(_,x){walk(x,depth+1)})}
+    else if(/\/Type\s*\/Page(?![a-z])/.test(d))pages.push(n);
+  }
+  for(k in objs){var dd=objs[k].dict;if(/\/Type\s*\/Pages/.test(dd)&&!/\/Parent/.test(dd)){walk(k,0);break}}
+  if(!pages.length)for(k in objs)if(/\/Type\s*\/Page(?![a-z])/.test(objs[k].dict))pages.push(k);
+  var out=[],pi;
+  for(pi=0;pi<pages.length;pi++){
+    var pd=objs[pages[pi]].dict,res=val(pd,"Resources"),par=/\/Parent\s+(\d+)\s+\d+\s+R/.exec(pd),g=0;
+    while(!res&&par&&g++<10){var pp=objs[par[1]].dict;res=val(pp,"Resources");par=/\/Parent\s+(\d+)\s+\d+\s+R/.exec(pp)}
+    var fd=val(res,"Font"),fm={};
+    fd.replace(/\/([^\s\/<>\[\]()]+)\s+(\d+)\s+\d+\s+R/g,function(_,nm,r){fm[nm]=r});
+    var cm=/\/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)/.exec(pd),refs=[];
+    if(cm)cm[1].replace(/(\d+)\s+\d+\s+R/g,function(_,x){refs.push(x)});
+    var c="",r2;for(r2=0;r2<refs.length;r2++)c+=await stream(refs[r2])+"\n";
+    out.push(await pageText(c,fm));
+  }
+  return out.join("\n\n").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n");
+}
+
+function wordCount(t){return t.trim()?t.trim().split(/\s+/).length:0}
+async function pdfjsRead(buf){
+  try{
+    if(!window.pdfjsLib)await loadScript(CDN+"pdf.js/3.11.174/pdf.min.js");
+    var W=CDN+"pdf.js/3.11.174/pdf.worker.min.js";
+    try{await loadScript(W)}catch(x){}
+    pdfjsLib.GlobalWorkerOptions.workerSrc=W;
+    var pdf=await pdfjsLib.getDocument({data:buf.slice(0),verbosity:0,isEvalSupported:false}).promise,out=[],i;
+    for(i=1;i<=pdf.numPages;i++){
+      var c=await (await pdf.getPage(i)).getTextContent();
+      out.push(c.items.map(function(x){return x.str+(x.hasEOL?"\n":" ")}).join(""));
+    }
+    return out.join("\n");
+  }catch(e){return ""}
+}
+async function readPDF(buf){
+  var t="";
+  try{t=await pdfRead(buf)}catch(e){if(e&&e.friendly)throw e}
+  if(wordCount(t)>=30)return t;
+  var t2=await pdfjsRead(buf);
+  return wordCount(t2)>wordCount(t)?t2:t;
+}
+function unxml(x,p){return x.replace(new RegExp("</"+p+">","g"),"\n").replace(/<w:tab\/>/g," ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'")}
+async function readZip(buf,path,tag){
+  try{var x=await zipRead(buf,path);if(x!==null)return unxml(x,tag)}catch(e){}
+  try{
+    if(!window.JSZip)await loadScript(CDN+"jszip/3.10.1/jszip.min.js");
+    var f=(await JSZip.loadAsync(buf)).file(path);
+    if(f)return unxml(await f.async("string"),tag);
+  }catch(e){}
+  throw FriendlyError("We could not open this file. Save it again as DOCX or PDF, or use Paste text.");
+}
+function readRTF(t){return t.replace(/\\par[d]?/g,"\n").replace(/\\'([0-9a-f]{2})/gi,function(_,h){return String.fromCharCode(parseInt(h,16))}).replace(/\{\\\*[^{}]*\}/g,"").replace(/\\[a-z]+-?\d* ?/gi,"").replace(/[{}]/g,"")}
+function readDOC(buf){
+  var u=new Uint8Array(buf),o=[],c="",i,b;
+  for(i=0;i<u.length;i++){b=u[i];if((b>=32&&b<127)||b===10||b===13||b===9)c+=String.fromCharCode(b);else{if(c.length>=4)o.push(c);c=""}}
+  if(c.length>=4)o.push(c);
+  return o.join("\n")+"\n"+new TextDecoder("utf-16le").decode(u).replace(/[^\x20-\x7e\n\r\t]+/g,"\n");
+}
+async function readAny(f,ext){
+  if(ext==="pdf")return readPDF(await f.arrayBuffer());
+  if(ext==="docx")return readZip(await f.arrayBuffer(),"word/document.xml","w:p");
+  if(ext==="odt")return readZip(await f.arrayBuffer(),"content.xml","text:p");
+  if(ext==="rtf")return readRTF(await f.text());
+  if(ext==="doc")return readDOC(await f.arrayBuffer());
+  var t=await f.text();
+  return /^html?$/.test(ext)?t.replace(/<(script|style)[\s\S]*?<\/\1>/gi,"").replace(/<[^>]+>/g," "):t;
+}
+async function handle(f){
+  if(!f)return;
+  var ext=(f.name.split(".").pop()||"").toLowerCase();
+  if(["pdf","docx","doc","odt","rtf","txt","md","html","htm"].indexOf(ext)<0){setStatus("That file type is not supported. Upload a PDF, DOCX, DOC, ODT, RTF or TXT file.","err");return}
+  if(f.size>50*1024*1024){setStatus("That file is over 50 MB. Upload a smaller file.","err");return}
+  setStatus("Reading "+f.name+"…");$("loader").hidden=false;
+  try{
+    var t=(await readAny(f,ext)).replace(/\u00a0/g," ").slice(0,300000),n=t.trim().split(/\s+/).length;
+    if(n<30)throw FriendlyError("Almost no text found. If this is a scanned PDF, export a text-based PDF or DOCX, or use Paste text.");
+    resume=t;name=f.name;fresh=true;$("paste").value="";
+    setStatus("Checked "+f.name+" ("+n+" words).","ok");analyze();
+    if(window.matchMedia("(max-width:860px)").matches)$("results").scrollIntoView({behavior:"smooth"});
+  }catch(e){setStatus(e&&e.friendly?e.message:"We could not read this file. Try Paste text, or save it again as a text-based PDF or DOCX.","err")}finally{$("loader").hidden=true}
+}
+
+var drop=$("drop"),file=$("file");
+drop.addEventListener("click",function(){file.click()});
+drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}});
+["dragenter","dragover"].forEach(function(v){drop.addEventListener(v,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(v){drop.addEventListener(v,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){handle(e.dataTransfer.files[0])});
+file.addEventListener("change",function(){handle(file.files[0]);file.value=""});
+$("status").addEventListener("click",function(e){
+  if(e.target.id==="sample"){
+    resume=SAMPLE;name="Sample resume (Priya Sharma)";fresh=true;
+    sel.value="Frontend Developer";$("jd").value=ROLES["Frontend Developer"];
+    setStatus("Showing a sample resume against the Frontend Developer role. Add yours to replace it.","ok");analyze();
+  }
+});
+
+function tab(which){
+  var up=which==="up";
+  $("t-up").setAttribute("aria-selected",String(up));$("t-paste").setAttribute("aria-selected",String(!up));
+  $("t-up").tabIndex=up?0:-1;$("t-paste").tabIndex=up?-1:0;
+  $("p-up").hidden=!up;$("p-paste").hidden=up;
+}
+$("t-up").addEventListener("click",function(){tab("up")});
+$("t-paste").addEventListener("click",function(){tab("paste")});
+document.querySelector(".tabs").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var up=$("t-up").getAttribute("aria-selected")==="true";tab(up?"paste":"up");$(up?"t-paste":"t-up").focus()}
+});
+var pt;
+$("paste").addEventListener("input",function(){
+  clearTimeout(pt);pt=setTimeout(function(){
+    resume=$("paste").value;name="Pasted text";
+    var has=!!resume.trim();
+    if(has)setStatus("Checked your pasted text ("+resume.trim().split(/\s+/).length+" words).","ok");else setStatus("No resume added yet. ","",true);
+    analyze();
+  },300);
+});
+
+var sel=$("role");
+["Custom"].concat(Object.keys(ROLES)).forEach(function(r){var o=document.createElement("option");o.value=r;o.textContent=r==="Custom"?"Custom (paste your own)":r;sel.appendChild(o)});
+sel.addEventListener("change",function(){if(ROLES[sel.value]){fresh=true;$("jd").value=ROLES[sel.value];store("hs-jd",$("jd").value);analyze()}});
+var jt;
+$("jd").addEventListener("input",function(){
+  sel.value="Custom";clearTimeout(jt);jt=setTimeout(function(){store("hs-jd",$("jd").value);analyze()},250);
+});
+var saved=load("hs-jd");
+if(saved){$("jd").value=saved;sel.value="Custom";Object.keys(ROLES).forEach(function(r){if(ROLES[r]===saved)sel.value=r})}
+else{sel.value="Business Analyst";$("jd").value=ROLES["Business Analyst"]}
+
+function report(){
+  if(!last)return "";
+  var l=["HireSense report","Resume: "+last.name,"Match score: "+last.pct+"%","Skills match: "+(last.hasJob?last.skillPct+"%":"n/a")+" | Resume structure: "+last.stPct+"%","",
+    "Skills to add: "+(last.miss.join(", ")||"none"),"Skills already shown: "+(last.hit.join(", ")||"none"),"","Resume checks:"];
+  last.st.forEach(function(x){l.push((x[1]?"[ok] ":"[fix] ")+(x[1]?x[0]:x[2]))});
+  return l.join("\n");
+}
+var tt;function toast(m){var e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("show")},2600)}
+function msg(t){toast(t)}
+$("copy").addEventListener("click",function(){
+  var t=report();
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){msg("Report copied.")},function(){msg("Could not copy. Use Download report instead.")})}
+  else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");msg("Report copied.")}catch(e){msg("Could not copy. Use Download report instead.")}document.body.removeChild(a)}
+});
+$("dl").addEventListener("click",function(){
+  var u=URL.createObjectURL(new Blob([report()],{type:"text/plain"})),a=document.createElement("a");
+  a.href=u;a.download="hiresense-report.txt";document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},1000);msg("Report downloaded.");
+});
+$("print").addEventListener("click",function(){window.print()});
+$("reset").addEventListener("click",function(){
+  resume="";name="";$("paste").value="";setStatus("No resume added yet. ","",true);analyze();window.scrollTo({top:0,behavior:"smooth"});
+});
+
+function histLoad(){try{return JSON.parse(load("hs-hist")||"[]")}catch(e){return[]}}
+function histRender(){
+  var h=histLoad(),ul=$("hist");ul.innerHTML="";$("histbox").hidden=!h.length;
+  h.slice().reverse().forEach(function(x,i,arr){
+    var li=document.createElement("li"),pill=document.createElement("span"),t=document.createElement("span"),d=document.createElement("small");
+    pill.className="pill";pill.textContent=x.s+"%";t.textContent=x.j+" · "+x.n;
+    d.textContent=new Date(x.t).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+    li.appendChild(pill);li.appendChild(t);li.appendChild(d);
+    for(var k=i+1;k<arr.length;k++){if(arr[k].n===x.n&&arr[k].j===x.j){
+      var df=x.s-arr[k].s,dl=document.createElement("small");dl.className=df>=0?"up":"dn";dl.textContent=(df>=0?"+":"")+df+" pts since last";li.appendChild(dl);break}}
+    ul.appendChild(li);
+  });
+}
+$("save").addEventListener("click",function(){
+  if(!last)return;
+  var h=histLoad();h.push({t:Date.now(),s:last.pct,n:last.name,j:sel.value==="Custom"?"Custom job":sel.value});
+  store("hs-hist",JSON.stringify(h.slice(-10)));histRender();toast("Result saved on this device.");
+});
+$("clrhist").addEventListener("click",function(){store("hs-hist","[]");histRender();toast("History cleared.")});
+window.addEventListener("error",function(){toast("Something went wrong. Please refresh the page and try again.")});
+window.addEventListener("unhandledrejection",function(){toast("Something went wrong. Please try again.")});
+histRender();
+setStatus("No resume added yet. ","",true);
+analyze();
+})();
+</script>
+<script src="site.js" defer></script>
+</body>
+</html>

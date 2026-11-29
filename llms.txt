@@ -1,0 +1,19 @@
+# HireSense
+
+> HireSense is a free resume checker. You add a resume (PDF, DOCX, DOC, ODT, RTF, TXT or pasted text) and a job description, and it returns a match score, the skills the resume is missing, and plain suggestions for fixing them. Files are read inside the browser and are never uploaded.
+
+## What it does
+- Extracts skills from a resume automatically (about 90 tech, data and business skills).
+- Matches the resume against a job description or a built-in role template.
+- Calculates a compatibility score: 80% skill match and 20% resume structure.
+- Lists missing skills with estimated score gain and an example bullet to write.
+- Exports the result as a copied report, a text download, or a printout.
+
+## Privacy
+- No resume text is uploaded or stored. No cookies and no analytics.
+- Only the theme, the last job description and saved scores stay on the user's device.
+
+## Pages
+- [Home and resume checker](https://www.hiresense.example/): the tool itself.
+- [How it works](https://www.hiresense.example/how-it-works.html): the three steps and a worked example of the score.
+- [FAQs](https://www.hiresense.example/faq.html): questions about scoring, files and privacy.
